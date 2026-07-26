@@ -29,8 +29,12 @@ export const assets = {
   hero: {
     video:
       "https://clicknhub.com/wp-content/uploads/2025/03/ClicknHub-Intro-video-with-music.mp4",
-    /** Poster shown before the video loads and on reduced-data mobile. */
-    poster: "/images/hero-poster.jpg",
+    /**
+     * Poster shown before the video loads and on reduced-data mobile.
+     * Add /public/images/hero-poster.jpg (a still frame of the video) and set
+     * the path here. Left empty by default so there is no 404 before it exists.
+     */
+    poster: "",
   },
 
   // --- Founder / Team ------------------------------------------------------

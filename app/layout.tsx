@@ -31,7 +31,6 @@ export const metadata: Metadata = {
   },
   description: company.description,
   alternates: { canonical: absoluteUrl("/") },
-  icons: { icon: "/favicon.ico" },
 };
 
 export default function RootLayout({

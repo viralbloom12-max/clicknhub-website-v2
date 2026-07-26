@@ -23,7 +23,7 @@ export function HeroVideo() {
         loop
         muted
         playsInline
-        poster={assets.hero.poster}
+        {...(assets.hero.poster ? { poster: assets.hero.poster } : {})}
         preload="metadata"
         aria-hidden="true"
       >

@@ -8,7 +8,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "studio:dev": "sanity dev",
+    "studio:deploy": "sanity deploy"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
@@ -20,7 +22,6 @@
     "framer-motion": "^11.15.0",
     "lucide-react": "^0.469.0",
     "next": "15.1.4",
-    "next-sanity": "^9.8.29",
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "react-hook-form": "^7.54.2",
@@ -28,7 +29,10 @@
     "zod": "^3.24.1"
   },
   "devDependencies": {
+    "@sanity/vision": "^3.68.3",
     "@tailwindcss/postcss": "^4.0.0",
+    "sanity": "^3.68.3",
+    "styled-components": "^6.1.14",
     "@types/node": "^22.10.5",
     "@types/react": "^19.0.4",
     "@types/react-dom": "^19.0.2",

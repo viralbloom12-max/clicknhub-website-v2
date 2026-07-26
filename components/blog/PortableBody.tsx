@@ -1,4 +1,8 @@
-import { PortableText, type PortableTextComponents } from "@portabletext/react";
+import {
+  PortableText,
+  type PortableTextComponents,
+  type PortableTextBlock,
+} from "@portabletext/react";
 import Image from "next/image";
 import { urlForImage } from "@/lib/sanity/image";
 
@@ -46,6 +50,10 @@ const components: PortableTextComponents = {
 
 export function PortableBody({ value }: { value: unknown }) {
   if (!value) return null;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  return <PortableText value={value as any} components={components} />;
+  return (
+    <PortableText
+      value={value as PortableTextBlock[]}
+      components={components}
+    />
+  );
 }

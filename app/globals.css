@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   ClicknHub design system
+   Dark-premium shell with strategic light sections. Brand tokens are exposed
+   to Tailwind v4 via @theme so utilities like `bg-brand-blue` are generated.
+   ========================================================================== */
+
+@theme {
+  /* Brand palette */
+  --color-brand-blue: #06a4df;
+  --color-brand-blue-deep: #067ac3;
+  --color-brand-blue-cta: #0676c0;
+  --color-brand-pink: #f14361;
+  --color-brand-pink-deep: #d83351;
+  --color-brand-purple: #c156e4;
+  --color-brand-purple-deep: #9733b3;
+  --color-brand-purple-cta: #a13bbf;
+  --color-brand-yellow: #fbdb0f;
+  --color-brand-amber: #ef980c;
+
+  /* Surfaces (dark shell) */
+  --color-ink: #06080d;
+  --color-surface: #0d1017;
+  --color-surface-2: #141821;
+  --color-surface-3: #1c2130;
+
+  /* Fonts (wired to next/font variables in layout) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-inter), sans-serif;
+
+  /* Motion */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+:root {
+  --cta-gradient: linear-gradient(135deg, #0676c0 0%, #a13bbf 100%);
+  --brand-gradient: linear-gradient(135deg, #06a4df 0%, #a13bbf 55%, #f14361 100%);
+}
+
+* {
+  border-color: hsl(0 0% 100% / 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: rgb(255 255 255 / 0.92);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgb(6 164 223 / 0.3);
+  color: #fff;
+}
+
+/* Focus visibility for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--color-brand-blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ==========================================================================
+   Reusable utility classes
+   ========================================================================== */
+
+/* Gradient text */
+.text-gradient {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.text-gradient-cta {
+  background: var(--cta-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Glassmorphism card */
+.glass {
+  background: rgb(255 255 255 / 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.glass-strong {
+  background: rgb(13 16 23 / 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgb(255 255 255 / 0.1);
+}
+
+/* Ambient blurred lighting blobs */
+.glow {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Animated gradient border for CTA buttons.
+   Uses a rotating conic gradient behind the button surface. */
+@property --cta-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.cta-border {
+  position: relative;
+  isolation: isolate;
+}
+
+.cta-border::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--cta-angle),
+    #06a4df,
+    #a13bbf,
+    #f14361,
+    #06a4df
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: cta-spin 4s linear infinite;
+  z-index: -1;
+}
+
+@keyframes cta-spin {
+  to {
+    --cta-angle: 360deg;
+  }
+}
+
+/* Infinite marquee for the client logo carousel */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.marquee-pause:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Subtle grid backdrop for dark sections */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Section container width */
+.container-x {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container-x {
+    padding-inline: 2rem;
+  }
+}
